@@ -167,7 +167,7 @@ export const doctors = [
     id: 17,
     name: "دکتر صدیقه یوسف زادگان",
     specialty: "فوق تخصص ریه کودکان",
-    image: null,
+    image: "/images/drzadegan.jpg",
     bio: "آسم، سرفه‌های مزمن، اختلالات خواب و تنفس و اسپیرومتری کودکان.",
     education: ["دانشگاه علوم پزشکی ایران"],
     schedule: { شنبه: "۱۲:۰۰ - ۱۱:۰۰" },
