@@ -1,96 +1,44 @@
 import Link from "next/link";
-import {
-  FaCalendarDays,
-  FaUserDoctor,
-  FaBookOpen,
-  FaPills,
-  FaHospital,
-  FaHeadset,
-  FaBaby,
-} from "react-icons/fa6";
-
-const features = [
-  {
-    href: "/schedule",
-    title: "برنامه درمانگاه",
-    icon: FaCalendarDays,
-    color: "from-teal-500 to-emerald-500",
-  },
-  {
-    href: "/doctors",
-    title: "معرفی پزشکان",
-    icon: FaUserDoctor,
-    color: "from-sky-500 to-blue-500",
-  },
-  {
-    href: "/parent-education",
-    title: "آموزش به والدین",
-    icon: FaBookOpen,
-    color: "from-violet-500 to-purple-500",
-  },
-  {
-    href: "/nutrition",
-    title: "تغذیه و دارو برای کودکان",
-    icon: FaPills,
-    color: "from-orange-500 to-amber-500",
-  },
-  {
-    href: "/services",
-    title: "بخش‌ها و خدمات",
-    icon: FaHospital,
-    color: "from-rose-500 to-pink-500",
-  },
-  {
-    href: "/contact",
-    title: "ارتباط با ما",
-    icon: FaHeadset,
-    color: "from-cyan-500 to-teal-600",
-  },
-];
+import HomeHero from "@/components/home/HomeHero";
+import HomeTopics from "@/components/home/HomeTopics";
+import HomePromo from "@/components/home/HomePromo";
+import { tiles } from "@/data/home";
 
 export default function Home() {
   return (
-    <>
-      <section className="bg-[#0f8ceb] text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-2 md:py-16">
-          <div>
-            <h1 className="mb-4 text-xl font-extrabold leading-snug">
-              گروه کودکان بیمارستان آیت الله فیروزآبادی
-            </h1>
+    <div className="bg-linear-to-b from-sky-50/80 to-white">
+      <div className="mx-auto max-w-3xl space-y-5 px-4 py-4 md:py-6">
+        <HomeHero />
 
-            <p className="mt-1 text-sm font-medium text-blue-50 md:text-base">
-              سلامت کودک شما، اولویت ماست.
-            </p>
-          </div>
-
-          <div className="hidden justify-center md:flex">
-            <div className="grid h-64 w-64 place-items-center rounded-full bg-white/10 ring-8 ring-white/10">
-              <FaBaby className="text-9xl text-white/90" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto -mt-6 max-w-3xl px-4 md:-mt-8">
-        <div className="grid grid-cols-2 gap-3 md:gap-5">
-          {features.map(({ href, title, icon: Icon, color }) => (
+        {/* کادرهای اصلی */}
+        <section className="grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">
+          {tiles.map((t) => (
             <Link
-              key={href}
-              href={href}
-              className="group flex min-h-36 flex-col items-center justify-center gap-4 rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl active:scale-95 md:min-h-44"
+              key={t.id}
+              href={t.href}
+              className={`group flex min-h-28 flex-col items-center justify-center gap-2 rounded-3xl bg-linear-to-br ${t.bg} p-3 text-center shadow-sm ring-1 ${t.ring} transition duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-95 md:min-h-32`}
             >
-              <span
-                className={`grid h-16 w-16 place-items-center rounded-2xl bg-linear-to-br ${color} text-3xl text-white shadow-md`}
-              >
-                <Icon />
-              </span>
-              <h2 className="text-sm font-bold text-slate-800 md:text-base">
-                {title}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={t.image}
+                alt=""
+                draggable={false}
+                className="h-12 w-auto object-contain md:h-14"
+              />
+              <h2 className="text-[13px] font-extrabold leading-5 text-blue-950">
+                {t.lines.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
               </h2>
             </Link>
           ))}
-        </div>
-      </section>
-    </>
+        </section>
+
+        <HomeTopics />
+        <HomePromo />
+      </div>
+    </div>
   );
 }
