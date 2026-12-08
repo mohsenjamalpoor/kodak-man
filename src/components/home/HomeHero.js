@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
-  FaCalendarDays,
   FaUserDoctor,
   FaBookOpen,
   FaPills,
@@ -16,7 +15,6 @@ import { heroSlides } from "@/data/home";
 const INTERVAL = 5000;
 
 const icons = {
-  calendar: FaCalendarDays,
   doctor: FaUserDoctor,
   book: FaBookOpen,
   pill: FaPills,
@@ -24,7 +22,7 @@ const icons = {
 };
 
 function Slide({ s, active }) {
-  const Icon = icons[s.icon] ?? FaCalendarDays;
+  const Icon = s.icon ? icons[s.icon] : null;
 
   return (
     <div
@@ -45,9 +43,11 @@ function Slide({ s, active }) {
       ) : null}
 
       <div className="relative z-10 flex h-full max-w-lg flex-col justify-center gap-3 p-8 sm:p-12">
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-sky-600 shadow-sm">
-          <Icon className="h-6 w-6" aria-hidden />
-        </span>
+        {Icon ? (
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-sky-600 shadow-sm">
+            <Icon className="h-6 w-6" aria-hidden />
+          </span>
+        ) : null}
 
         <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
           {s.title}
