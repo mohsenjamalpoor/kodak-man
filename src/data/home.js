@@ -55,7 +55,7 @@ export const heroSlides = [
 export const tiles = [
   {
     id: "medicine",
-    lines: ["دارو و", "تغذیه"],
+    lines: ["داروخانه", "والدین"],
     href: "/nutrition",
     image: `${IMG}/tile-medicine.png`,
     bg: "from-rose-100 to-pink-50",
